@@ -17,10 +17,10 @@ dim_customer_schema = pa.DataFrameSchema(
 
 fact_orders_schema = pa.DataFrameSchema(
     {
-        "order_id": Column(int, unique=True),
-        "customer_id": Column(int),
+        "order_id": Column(int, unique=True, coerce=True),
+        "customer_id": Column(int, coerce=True),
         "product_id": Column(str, Check.str_matches(r"^P\d{3}$")),
-        "quantity": Column(int, Check.gt(0)),
+        "quantity": Column(int, Check.gt(0), coerce=True),
         "order_date": Column("datetime64[us]", coerce=True),
         "status": Column(str, Check.isin(VALID_STATUSES)),
         "line_total": Column(float, Check.gt(0), coerce=True),
