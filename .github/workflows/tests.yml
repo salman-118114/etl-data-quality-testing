@@ -7,7 +7,6 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "30 4 * * *"   # daily, like a nightly data check
-    #   # weekly run every Monday
 
 permissions:
   contents: read
